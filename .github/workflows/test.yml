@@ -29,3 +29,4 @@ jobs:
       - run: frugl --version
       - run: brew test ambujone/tap/frugl
       - run: brew audit --strict --online ambujone/tap/frugl
+      - run: brew style ambujone/tap
