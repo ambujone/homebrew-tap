@@ -7,8 +7,8 @@ class Frugl < Formula
     depends_on arch: :arm64
 
     on_arm do
-      url "https://github.com/ambujone/frugl/releases/download/v0.5.0/frugl-v0.5.0-aarch64-apple-darwin.tar.gz"
-      sha256 "71ef8c06a36d548045a68cd33a43fbf3a8dca6bd532d89f97261d94dd8cf1ed7"
+      url "https://github.com/ambujone/frugl/releases/download/v0.5.1/frugl-v0.5.1-aarch64-apple-darwin.tar.gz"
+      sha256 "009d413b0996c795872908de7ce18e3e2abf7819455156731814036a5af89690"
     end
   end
 
@@ -16,8 +16,8 @@ class Frugl < Formula
     depends_on arch: :x86_64
 
     on_intel do
-      url "https://github.com/ambujone/frugl/releases/download/v0.5.0/frugl-v0.5.0-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "323b77587ea15838272f68c76099acb3d41e417502c85522d35e42d3090d1652"
+      url "https://github.com/ambujone/frugl/releases/download/v0.5.1/frugl-v0.5.1-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "39534743b17c3830f8a7779714802440bc3fb961a2eecf84ad24a1fd84a5e3f2"
     end
   end
 
