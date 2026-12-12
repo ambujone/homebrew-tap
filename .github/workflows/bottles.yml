@@ -69,7 +69,8 @@ jobs:
           mkdir -p "$(dirname "$tap")"
           ln -s "$GITHUB_WORKSPACE" "$tap"
       - run: brew install --build-bottle ambujone/tap/frugl
-      - run: brew bottle --json --root-url="$ROOT_URL" ambujone/tap/frugl
+      # A rebuild of the same version replaces the release file.
+      - run: brew bottle --json --no-rebuild --root-url="$ROOT_URL" ambujone/tap/frugl
       # brew bottle writes frugl--VERSION.TAG.bottle.tar.gz, but the release
       # file must have the name in the JSON.
       - name: Rename the bottle
@@ -83,7 +84,7 @@ jobs:
         with:
           name: bottle-${{ matrix.os }}
           path: |
-            frugl-*.bottle.tar.gz
+            frugl-*.tar.gz
             frugl--*.bottle.json
           if-no-files-found: error
 
@@ -105,11 +106,13 @@ jobs:
           merge-multiple: true
       - name: Upload the bottles to the release
         run: |
+          jq -r '.[].bottle.tags[].filename' bottles/*.json |
+            while read -r file; do test -f "bottles/$file" || { echo "missing $file" >&2; exit 1; }; done
           if gh release view "$TAG" > /dev/null 2>&1; then
-            gh release upload "$TAG" --clobber bottles/frugl-*.bottle.tar.gz
+            gh release upload "$TAG" --clobber bottles/frugl-*.tar.gz
           else
             gh release create "$TAG" --title "frugl ${TAG#frugl-} bottles" \
-              --notes "Homebrew bottles for frugl ${TAG#frugl-}." bottles/frugl-*.bottle.tar.gz
+              --notes "Homebrew bottles for frugl ${TAG#frugl-}." bottles/frugl-*.tar.gz
           fi
       - name: Write the bottle block
         run: |
