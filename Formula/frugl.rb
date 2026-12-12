@@ -10,7 +10,6 @@ class Frugl < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux:  "00f6fa99e880d66452b012b4eea8e46e49f54e32887e053f1a138dea0066d88d"
   end
 
-
   on_macos do
     depends_on arch: :arm64
 
