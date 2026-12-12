@@ -143,7 +143,13 @@ jobs:
       - name: Set up Homebrew
         if: runner.os == 'Linux'
         uses: Homebrew/actions/setup-homebrew@main
-      - run: brew tap ambujone/tap
+      # setup-homebrew taps this repository at the commit that started the
+      # run, before the bottle block.
+      - name: Tap the pushed formula
+        run: |
+          brew untap ambujone/tap 2> /dev/null || true
+          brew tap ambujone/tap
+          grep -q "bottle do" "$(brew --repository ambujone/tap)/Formula/frugl.rb"
       - run: brew install ambujone/tap/frugl
       - name: Check that the bottle poured
         run: |
