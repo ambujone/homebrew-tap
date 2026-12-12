@@ -5,9 +5,9 @@ class Frugl < Formula
 
   bottle do
     root_url "https://github.com/ambujone/homebrew-tap/releases/download/frugl-0.5.4"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "1f2c3f9238bf22ff2fc1ef772b12ffc35297e4620b77d9b0f58f5c684a33b8d5"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "a26155b02d74218dc94acfa2989572252367877e40ac1a06c4896a2c6463e5d8"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "194343c717703ac92a4e7580d463e0c3e46c00afbae37843ee5777e874bd0cb8"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "c72539297b4c9c23bf2c95f838c79d28668a91d098a5df634e0f5759f141e548"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "e57b01d82e90382aa7e60af80e5c3136de44e29875d0ffa3fac5e26de582607e"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "b865a1be6b6ca03da4b4276c1f95fe5ffd8b7f285f6ab9b584ef900a8e8fbcbc"
   end
 
   on_macos do
