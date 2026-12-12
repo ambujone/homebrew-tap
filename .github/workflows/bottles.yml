@@ -147,9 +147,14 @@ jobs:
       # run, before the bottle block.
       - name: Tap the pushed formula
         run: |
-          brew untap ambujone/tap 2> /dev/null || true
-          brew tap ambujone/tap
-          grep -q "bottle do" "$(brew --repository ambujone/tap)/Formula/frugl.rb"
+          tap="$(brew --repository ambujone/tap)"
+          if [ -d "$tap" ]; then
+            git -C "$tap" fetch -q "https://github.com/$GITHUB_REPOSITORY.git" main
+            git -C "$tap" checkout -q FETCH_HEAD
+          else
+            brew tap ambujone/tap
+          fi
+          grep -q "bottle do" "$tap/Formula/frugl.rb"
       - run: brew install ambujone/tap/frugl
       - name: Check that the bottle poured
         run: |
