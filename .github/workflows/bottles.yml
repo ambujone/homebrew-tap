@@ -1,0 +1,152 @@
+name: bottles
+
+# Builds frugl bottles, uploads them to a release named frugl-VERSION and
+# writes the bottle block into the formula. The formula only installs the
+# prebuilt release binary, but without a bottle Homebrew treats it as a build
+# from source and refuses to install when Xcode or the Command Line Tools are
+# older than macOS. A poured bottle skips those checks.
+#
+# It runs by hand and on every push that changes the formula. A push whose
+# bottle block already belongs to the formula's version does nothing, so a
+# version bump only needs the new url and sha256 lines.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [Formula/frugl.rb]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bottles
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      build: ${{ steps.version.outputs.build }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: version
+        run: |
+          version=$(sed -nE 's#.*/releases/download/v([^/]+)/.*#\1#p' Formula/frugl.rb | sort -u)
+          if [ -z "$version" ] || [ "$(echo "$version" | wc -l)" -ne 1 ]; then
+            echo "expected one frugl version in the formula urls, found: $version" >&2
+            exit 1
+          fi
+          build=true
+          if [ "$GITHUB_EVENT_NAME" = push ] &&
+              grep -qF "root_url \"https://github.com/$GITHUB_REPOSITORY/releases/download/frugl-$version\"" Formula/frugl.rb; then
+            build=false
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "build=$build" >> "$GITHUB_OUTPUT"
+
+  bottle:
+    needs: check
+    if: needs.check.outputs.build == 'true'
+    strategy:
+      fail-fast: false
+      matrix:
+        # The macOS 15 bottle pours on macOS 15 and later.
+        os: [macos-15, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      ROOT_URL: https://github.com/${{ github.repository }}/releases/download/frugl-${{ needs.check.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Homebrew
+        if: runner.os == 'Linux'
+        uses: Homebrew/actions/setup-homebrew@main
+      # An old bottle block names files for the previous version.
+      - name: Remove the old bottle block and tap this checkout
+        run: |
+          perl -0pi -e 's/\n  bottle do\n.*?\n  end\n//s' Formula/frugl.rb
+          tap="$(brew --repository)/Library/Taps/ambujone/homebrew-tap"
+          mkdir -p "$(dirname "$tap")"
+          ln -s "$GITHUB_WORKSPACE" "$tap"
+      - run: brew install --build-bottle ambujone/tap/frugl
+      - run: brew bottle --json --root-url="$ROOT_URL" ambujone/tap/frugl
+      # brew bottle writes frugl--VERSION.TAG.bottle.tar.gz, but the release
+      # file must have the name in the JSON.
+      - name: Rename the bottle
+        run: |
+          for json in frugl--*.bottle.json; do
+            jq -r '.[].bottle.tags[] | "\(.local_filename) \(.filename)"' "$json" |
+              while read -r local remote; do mv "$local" "$remote"; done
+          done
+          ls -l frugl-*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bottle-${{ matrix.os }}
+          path: |
+            frugl-*.bottle.tar.gz
+            frugl--*.bottle.json
+          if-no-files-found: error
+
+  publish:
+    needs: [check, bottle]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      TAG: frugl-${{ needs.check.outputs.version }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Homebrew
+        uses: Homebrew/actions/setup-homebrew@main
+      - uses: actions/download-artifact@v4
+        with:
+          path: bottles
+          merge-multiple: true
+      - name: Upload the bottles to the release
+        run: |
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release upload "$TAG" --clobber bottles/frugl-*.bottle.tar.gz
+          else
+            gh release create "$TAG" --title "frugl ${TAG#frugl-} bottles" \
+              --notes "Homebrew bottles for frugl ${TAG#frugl-}." bottles/frugl-*.bottle.tar.gz
+          fi
+      - name: Write the bottle block
+        run: |
+          perl -0pi -e 's/\n  bottle do\n.*?\n  end\n//s' Formula/frugl.rb
+          tap="$(brew --repository)/Library/Taps/ambujone/homebrew-tap"
+          mkdir -p "$(dirname "$tap")"
+          ln -s "$GITHUB_WORKSPACE" "$tap"
+          brew bottle --merge --write --no-commit bottles/frugl--*.bottle.json
+          git diff
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "feat: add frugl ${TAG#frugl-} bottles"
+          git push origin HEAD:main
+
+  # Installs from the pushed tap, as a user does, and checks that the bottle
+  # poured.
+  verify:
+    needs: publish
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Set up Homebrew
+        if: runner.os == 'Linux'
+        uses: Homebrew/actions/setup-homebrew@main
+      - run: brew tap ambujone/tap
+      - run: brew install ambujone/tap/frugl
+      - name: Check that the bottle poured
+        run: |
+          poured=$(brew info --json=v2 ambujone/tap/frugl | jq '.formulae[0].installed[0].poured_from_bottle')
+          if [ "$poured" != true ]; then
+            echo "frugl was not poured from a bottle" >&2
+            exit 1
+          fi
+      - run: frugl --version
+      - run: brew test ambujone/tap/frugl
