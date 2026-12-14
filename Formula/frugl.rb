@@ -3,6 +3,13 @@ class Frugl < Formula
   homepage "https://ambujone.github.io/frugl/"
   license any_of: ["MIT", "Apache-2.0"]
 
+  bottle do
+    root_url "https://github.com/ambujone/homebrew-tap/releases/download/frugl-0.5.6"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "7db589a707f7d607f65968e26a374121157f64d262bb6658c73a18beee09f392"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "73c60cdd7869ac567f7068a76e0de16b5b982bdb24409097cd133e1ac6d797b0"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "3f904360f7ca7a40925a0812025abd97fe8dd55c243697e363a3898bdf4af1b8"
+  end
+
   on_macos do
     depends_on arch: :arm64
 
