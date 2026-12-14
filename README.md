@@ -19,5 +19,5 @@ brew upgrade frugl
 Change the `url` and `sha256` lines in `Formula/frugl.rb` and delete the
 `bottle do` block in the same commit. The bottles workflow then builds
 bottles for the new version and writes a new bottle block. Without a
-bottle, Homebrew refuses to install frugl on a Mac whose Xcode or Command
+bottle Homebrew refuses to install frugl on a Mac whose Xcode or Command
 Line Tools are older than macOS.
