@@ -3,19 +3,12 @@ class Frugl < Formula
   homepage "https://ambujone.github.io/frugl/"
   license any_of: ["MIT", "Apache-2.0"]
 
-  bottle do
-    root_url "https://github.com/ambujone/homebrew-tap/releases/download/frugl-0.5.7"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "eeefdd73d48b64353c23af20ed44120b4c06e6edade7575dbe196c569e83c85a"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "cdf12acfaec23b0eb9101f3195574567d8c639f14541093b7d9d24d75c298e22"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "e4eeb755b92221682f2db41794437e2b631e80164eca8d5baa946112417ff91e"
-  end
-
   on_macos do
     depends_on arch: :arm64
 
     on_arm do
-      url "https://github.com/ambujone/frugl/releases/download/v0.5.7/frugl-v0.5.7-aarch64-apple-darwin.tar.gz"
-      sha256 "c766f2526f4d9ef96e169a8aabf76965e5d4f70d10de6e286e2f8bc5f9bda423"
+      url "https://github.com/ambujone/frugl/releases/download/v0.5.8/frugl-v0.5.8-aarch64-apple-darwin.tar.gz"
+      sha256 "983e08c6c7f61a5b56685a873243da4f773f6f58472a6453f709fa1282dcbf49"
     end
   end
 
@@ -23,8 +16,8 @@ class Frugl < Formula
     depends_on arch: :x86_64
 
     on_intel do
-      url "https://github.com/ambujone/frugl/releases/download/v0.5.7/frugl-v0.5.7-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "39d10e5a1adcebba9d48495a89bc7ed117e640c89618f64ca7dcf5255c4262c3"
+      url "https://github.com/ambujone/frugl/releases/download/v0.5.8/frugl-v0.5.8-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "4b0ac7cdb38f916607cc61ae1f3a499654f14a88d2568da4323bcba372d7c06a"
     end
   end
 
