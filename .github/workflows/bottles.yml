@@ -114,6 +114,10 @@ jobs:
             gh release create "$TAG" --title "frugl ${TAG#frugl-} bottles" \
               --notes "Homebrew bottles for frugl ${TAG#frugl-}." bottles/frugl-*.tar.gz
           fi
+          # gh release create makes a draft and publishes it after the upload.
+          # If it fails in between, a rerun finds the draft and only uploads,
+          # and the bottles of a draft give 404.
+          gh release edit "$TAG" --draft=false
       - name: Write the bottle block
         run: |
           perl -0pi -e 's/\n  bottle do\n.*?\n  end\n//s' Formula/frugl.rb
