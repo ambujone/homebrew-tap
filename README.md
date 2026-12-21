@@ -1,6 +1,6 @@
 # ambujone/tap
 
-Homebrew formulae for [frugl](https://github.com/ambujone/frugl).
+Homebrew formulae for [frugl](https://github.com/ambujone/frugl) and [promptjit](https://github.com/ambujone/promptjit).
 
 Install frugl (macOS on Apple silicon, Linux x86_64):
 
@@ -8,16 +8,22 @@ Install frugl (macOS on Apple silicon, Linux x86_64):
 brew install ambujone/tap/frugl
 ```
 
-Update it later:
+Install promptjit (macOS, Linux):
 
 ```
-brew upgrade frugl
+brew install ambujone/tap/promptjit
 ```
 
-## Updating frugl
+Update them later:
 
-Change the `url` and `sha256` lines in `Formula/frugl.rb` and delete the
+```
+brew upgrade frugl promptjit
+```
+
+## Updating a formula
+
+Change its `url` and `sha256` lines and delete the
 `bottle do` block in the same commit. The bottles workflow then builds
-bottles for the new version and writes a new bottle block. Without a
-bottle Homebrew refuses to install frugl on a Mac whose Xcode or Command
+bottles for the new version and writes a new bottle block. Change one formula in each push. Without a
+bottle Homebrew refuses to install it on a Mac whose Xcode or Command
 Line Tools are older than macOS.

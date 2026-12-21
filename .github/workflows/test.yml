@@ -14,6 +14,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [macos-latest, ubuntu-latest]
+        formula: [frugl, promptjit]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -25,8 +26,7 @@ jobs:
           tap="$(brew --repository)/Library/Taps/ambujone/homebrew-tap"
           mkdir -p "$(dirname "$tap")"
           ln -s "$GITHUB_WORKSPACE" "$tap"
-      - run: brew install ambujone/tap/frugl
-      - run: frugl --version
-      - run: brew test ambujone/tap/frugl
-      - run: brew audit --strict --online ambujone/tap/frugl
+      - run: brew install ambujone/tap/${{ matrix.formula }}
+      - run: brew test ambujone/tap/${{ matrix.formula }}
+      - run: brew audit --strict --online ambujone/tap/${{ matrix.formula }}
       - run: brew style ambujone/tap
