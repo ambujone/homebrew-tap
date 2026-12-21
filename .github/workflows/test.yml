@@ -2,11 +2,18 @@ name: test
 
 on:
   push:
+    branches: [main]
+    paths: ["Formula/*.rb", ".github/workflows/test.yml"]
   pull_request:
   workflow_dispatch:
 
 permissions:
   contents: read
+
+# A newer push replaces the run of the one before.
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   install:
