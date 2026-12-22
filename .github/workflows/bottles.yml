@@ -65,7 +65,7 @@ jobs:
       fail-fast: false
       matrix:
         # The macOS 15 bottle pours on macOS 15 and later.
-        os: [macos-15, ubuntu-latest]
+        os: [macos-15, ubuntu-latest, ubuntu-24.04-arm]
     runs-on: ${{ matrix.os }}
     env:
       FORMULA: ${{ needs.check.outputs.formula }}
@@ -158,7 +158,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-latest, ubuntu-latest]
+        os: [macos-latest, ubuntu-latest, ubuntu-24.04-arm]
     runs-on: ${{ matrix.os }}
     steps:
       - name: Set up Homebrew
