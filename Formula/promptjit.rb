@@ -1,15 +1,9 @@
 class Promptjit < Formula
   desc "LLM proxy that moves repeated calls from a big AI to a tiny one you own"
   homepage "https://ambujone.github.io/promptjit/"
-  url "https://github.com/ambujone/promptjit/releases/download/v0.3.0/promptjit-0.3.0.tar.gz"
-  sha256 "028c99851d48995a7096c45196dc58d38a44e57c1e18116e01c1343775a6a7d0"
+  url "https://github.com/ambujone/promptjit/releases/download/v0.3.1/promptjit-0.3.1.tar.gz"
+  sha256 "37a5e0e93ef570279e163d75aace2776b39ff92085527946dc7128aaaf3ad990"
   license "MIT"
-
-  bottle do
-    root_url "https://github.com/ambujone/homebrew-tap/releases/download/promptjit-0.3.0"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "758481615b744bf1be652cce2a929ffdd39e9be22a9805a3274b50e2131b0e21"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "302189db926928224df23a89fb668b51db340689f6e69e4e85f69a869eed9dfb"
-  end
 
   uses_from_macos "python"
 
