@@ -6,9 +6,9 @@ class Promptjit < Formula
   license "MIT"
 
   bottle do
-    root_url "https://github.com/ambujone/homebrew-tap/releases/download/promptjit-0.2.0"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "960afce3573890b9e4bf638cf04bec796cf867101d4efd4b06315dbbf80ecc32"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "7b57b5e6ebd2bdaa60554acb42d7b58e8a83c50f93daf3fdfd0417eba3a915d5"
+    root_url "https://github.com/ambujone/homebrew-tap/releases/download/promptjit-0.3.0"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "758481615b744bf1be652cce2a929ffdd39e9be22a9805a3274b50e2131b0e21"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "302189db926928224df23a89fb668b51db340689f6e69e4e85f69a869eed9dfb"
   end
 
   uses_from_macos "python"
