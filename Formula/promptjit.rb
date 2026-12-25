@@ -1,16 +1,9 @@
 class Promptjit < Formula
   desc "LLM proxy that moves repeated calls from a big AI to a tiny one you own"
   homepage "https://ambujone.github.io/promptjit/"
-  url "https://github.com/ambujone/promptjit/releases/download/v0.3.10/promptjit-0.3.10.tar.gz"
-  sha256 "d921949ae323d835c01aa5eab6dad4a689dcd1ef0775f30edd01450c5aaccf55"
+  url "https://github.com/ambujone/promptjit/releases/download/v0.4.0/promptjit-0.4.0.tar.gz"
+  sha256 "f84c78731211fa75f1d662c9baab005311137316d8586259c6f2e6fc7111c3b2"
   license "MIT"
-
-  bottle do
-    root_url "https://github.com/ambujone/homebrew-tap/releases/download/promptjit-0.3.10"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "2d3df77749e44a624a2cd87382adb44248e5d8ce352e60139ac6ef1c43856288"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "c72288c494f0c9ab4999ef6fb2e078facb031f53489a961e61a91de5527a9810"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "ccf62d484800978f93d64f129b77e7b90457f9b1589dc044b1ec517b8ce5263b"
-  end
 
   uses_from_macos "python"
 
@@ -48,6 +41,6 @@ class Promptjit < Formula
                         { role: "user", content: "hello" },
                         { role: "assistant", content: "greeting" }] }
     (testpath/"calls.jsonl").write "#{call.to_json}\n"
-    assert_match "Read 1 call from 1 file.", shell_output("#{bin}/promptjit check calls.jsonl")
+    assert_match "Read 1 call from 1 file", shell_output("#{bin}/promptjit check calls.jsonl")
   end
 end
