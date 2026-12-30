@@ -2,7 +2,7 @@
 
 Homebrew formulae for [frugl](https://github.com/ambujone/frugl) and [promptjit](https://github.com/ambujone/promptjit).
 
-Install frugl (macOS on Apple silicon, Linux x86_64):
+Install frugl (macOS on Apple silicon, Linux x86_64 and arm64):
 
 ```
 brew install ambujone/tap/frugl
