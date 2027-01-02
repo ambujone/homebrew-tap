@@ -3,31 +3,24 @@ class Frugl < Formula
   homepage "https://ambujone.github.io/frugl/"
   license "MIT"
 
-  bottle do
-    root_url "https://github.com/ambujone/homebrew-tap/releases/download/frugl-0.5.17"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "03ed4fbcfa7f73ceb70a74872cb28eb22cf96e08e10a05366c6270882a2968d7"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "171dffd54266a7e28234d293662c3b46220b0746c596a6bc0050e99d89423772"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "4e51535b9f3b44d9d3744a06a4166e94724cba9db4a9c2426a7c157acbf54afd"
-  end
-
   on_macos do
     depends_on arch: :arm64
 
     on_arm do
-      url "https://github.com/ambujone/frugl/releases/download/v0.5.17/frugl-v0.5.17-aarch64-apple-darwin.tar.gz"
-      sha256 "e7d42a442a6d6a44395df032f0525cd5b9621e9b04be9302fd61474ace77d0a6"
+      url "https://github.com/ambujone/frugl/releases/download/v0.5.18/frugl-v0.5.18-aarch64-apple-darwin.tar.gz"
+      sha256 "30048b4f08073547da2f6a23a38c80a7a77882091904c5e14ea12aa6bc08d89f"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/ambujone/frugl/releases/download/v0.5.17/frugl-v0.5.17-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "b91420772d0023f76b78a4329169fb8f8de46ce3b2787bccd565330491224351"
+      url "https://github.com/ambujone/frugl/releases/download/v0.5.18/frugl-v0.5.18-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "8cfc19d9a5719ca3b6a0530941388f18234cc06ff702e6797cb2d1914820b467"
     end
 
     on_arm do
-      url "https://github.com/ambujone/frugl/releases/download/v0.5.17/frugl-v0.5.17-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "136d9247e1d307dad80de4de173c52f18683f0b2e988647274f84f25df9016a6"
+      url "https://github.com/ambujone/frugl/releases/download/v0.5.18/frugl-v0.5.18-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "244eda869d584f78e2ee156181665f0963a08a12afbd595fcd463b696de7ac3c"
     end
   end
 
